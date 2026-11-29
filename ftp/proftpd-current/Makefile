@@ -4,7 +4,7 @@ PORTNAME?=	proftpd-current
 .if !defined(DISTVERSION)
 PORTVERSION?=	${PROFTPD_VERSION}
 .endif
-PORTREVISION?=	2
+PORTREVISION?=	0
 CATEGORIES?=	ftp
 
 .if defined(_BUILDING_PROFTPD_MODULE)
@@ -23,7 +23,7 @@ LICENSE_FILE?=	${WRKSRC}/COPYING
 USE_GITHUB=	yes
 GH_ACCOUNT=	proftpd
 GH_PROJECT=	proftpd
-GH_TAGNAME=	7587099
+GH_TAGNAME=	d9f0240
 
 #GH_TUPLE=	jbenden:mod_clamav:f277f03:mod_clamav/vendor/github.com/jbenden/mod_clamav
 GH_TUPLE=	freultwah:mod_clamav:bb02279:mod_clamav/vendor/github.com/freultwah/mod_clamav
@@ -37,7 +37,7 @@ BUILD_DEPENDS+=	${LOCALBASE}/sbin/proftpd:ftp/proftpd
 RUN_DEPENDS+=	${LOCALBASE}/sbin/proftpd:ftp/proftpd
 .endif
 
-PROFTPD_VERSION=	1.3.10.rc5
+PROFTPD_VERSION=	1.3.10.rc7
 
 CPE_VENDOR=	proftpd
 CPE_PRODUCT=	proftpd
