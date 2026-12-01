@@ -12,17 +12,20 @@ parsed by afpinfo_unpack().
 
 FreeBSD Bug: https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=228462
 
+Rebased for Samba 4.25.2: AFP packing/unpacking helpers moved from
+adouble.c to afpinfo.c.
+
 Signed-off-by: Ralph Boehme <slow@samba.org>
 Signed-off-by: Timur I. Bakeyev <timur@FreeBSD.org>
 ---
- source3/lib/adouble.c       |   19 +++++++++++++++----
+ source3/lib/afpinfo.c       |   19 +++++++++++++++----
  source3/modules/vfs_fruit.c |   19 ++++++++++++++++++-
  2 files changed, 33 insertions(+), 5 deletions(-)
 
-diff -Naurp a/source3/lib/adouble.c b/source3/lib/adouble.c
---- a/source3/lib/adouble.c	2024-02-02 04:33:51.172489400 -0500
-+++ b/source3/lib/adouble.c	2024-08-05 13:53:43.952688000 -0400
-@@ -2821,6 +2821,8 @@ ssize_t afpinfo_pack(const AfpInfo *ai, char *buf)
+diff -Naurp a/source3/lib/afpinfo.c b/source3/lib/afpinfo.c
+--- a/source3/lib/afpinfo.c	2024-02-02 04:33:51.172489400 -0500
++++ b/source3/lib/afpinfo.c	2024-08-05 13:53:43.952688000 -0400
+@@ -54,6 +54,8 @@ ssize_t afpinfo_pack(const AfpInfo *ai, char *buf)
  	return AFP_INFO_SIZE;
  }
  
@@ -31,7 +34,7 @@ diff -Naurp a/source3/lib/adouble.c b/source3/lib/adouble.c
  /**
   * Unpack a buffer into a AfpInfo structure
   *
-@@ -2841,11 +2843,20 @@ AfpInfo *afpinfo_unpack(TALLOC_CTX *ctx, const void *d
+@@ -75,11 +77,20 @@ AfpInfo *afpinfo_unpack(TALLOC_CTX *ctx, const void *d
  	       sizeof(ai->afpi_FinderInfo));
  
  	if (validate) {
