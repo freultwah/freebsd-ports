@@ -64,7 +64,12 @@ Each configured origin has one of these sources:
   reported, without querying Rust upstream. `poudriere-update` refreshes that
   tree before running the check; standalone checks use its current checkout.
 - `wordpress` and `plex`: use their download APIs. Plex checks the public
-  FreeBSD channel, not Plex Pass releases.
+  FreeBSD channel, not Plex Pass releases. It selects FreeBSD amd64 assets and
+  prefers their version over the platform summary. Versions such as
+  `1.43.6.11212-fa660d0cd`, `v1.43.6.11212-fa660d0cd`, and
+  `v.1.43.6.11212-fa660d0cd` compare as `1.43.6.11212`, matching the port's
+  numeric `PORTVERSION`. The hash remains visible in the download URL; it is
+  not used for ordering. A changed hash alone does not trigger an update.
 
 For GitHub/Git, `pattern` must match the entire tag and capture the version in
 group 1. For text, group 1 captures a version anywhere in the response. Default

@@ -46,6 +46,42 @@ class UpstreamChecks(unittest.TestCase):
             command.assert_not_called()
             fetch.assert_not_called()
 
+    def test_plex_published_versions(self):
+        for prefix in ("", "v", "v."):
+            published = prefix + "1.43.6.11212-fa660d0cd"
+            url = f"https://downloads.plex.tv/{published}/FreeBSD-amd64.tar.bz2"
+            data = {"computer": {"FreeBSD": {
+                "version": "1.43.5.11079-b3b13e506",
+                "releases": [{"build": "other", "version": "9.0.0.99999-deadbeef", "url": "wrong"},
+                             {"build": "freebsd-x86_64", "version": published, "url": url}]}}}
+            with self.subTest(prefix=prefix), patch.object(checker, "fetch", return_value=data), \
+                 patch.object(checker, "port_version", return_value="1.43.5.11079"):
+                status, detail = checker.check("multimedia/plexmediaserver", {"source": "plex"},
+                                               Path("."), Path("."))
+                self.assertEqual(status, "UPDATE")
+                self.assertIn("1.43.5.11079 -> 1.43.6.11212", detail)
+                self.assertIn(url, detail)
+
+    def test_plex_summary_fallback_and_invalid_versions(self):
+        for published, expected in (("1.43.6.11212-fa660d0cd", "CURRENT"),
+                                    ("v.1.43.6.11212-abcdef123", "CURRENT"),
+                                    ("1.43.6.11212-beta1", "ERROR"), ("unexpected", "ERROR")):
+            data = {"computer": {"FreeBSD": {
+                "version": published,
+                "releases": [{"build": "freebsd-x86_64", "url": "download"}]}}}
+            with self.subTest(published=published), patch.object(checker, "fetch", return_value=data), \
+                 patch.object(checker, "port_version", return_value="1.43.6.11212"):
+                self.assertEqual(checker.check("a/b", {"source": "plex"}, Path("."), Path("."))[0],
+                                 expected)
+
+    def test_plex_requires_matching_asset(self):
+        for releases in ([], [{"build": "other", "url": "wrong"}]):
+            data = {"computer": {"FreeBSD": {"version": "1.43.6.11212-fa660d0cd",
+                                               "releases": releases}}}
+            with self.subTest(releases=releases), patch.object(checker, "fetch", return_value=data):
+                with self.assertRaisesRegex(checker.CheckError, "No FreeBSD amd64"):
+                    checker.candidates({"source": "plex"})
+
     def test_comparison_and_empty_results(self):
         for versions, expected in [([("1.9", "old"), ("1.10", "new")], "UPDATE"),
                                    ([("1.8", "link")], "AHEAD"),

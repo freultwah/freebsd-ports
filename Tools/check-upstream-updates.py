@@ -90,9 +90,19 @@ def candidates(config):
     if source == "plex":
         data = fetch("https://plex.tv/api/downloads/5.json")
         server = data["computer"]["FreeBSD"]
-        if not server["releases"]:
-            raise CheckError("No FreeBSD release assets published")
-        return [(server["version"].split("-", 1)[0], server["releases"][0]["url"])]
+        releases = [r for r in server["releases"] if r.get("build") == "freebsd-x86_64"]
+        if not releases:
+            raise CheckError("No FreeBSD amd64 release assets published")
+        result = []
+        for release in releases:
+            # Prefer the asset's version: the platform summary can differ.
+            # Plex's hash identifies the build, not a sortable prerelease.
+            published = release.get("version", server["version"])
+            match = re.fullmatch(r"(?:v\.?)?(\d+\.\d+\.\d+\.\d+)-[0-9a-fA-F]+", published)
+            if not match:
+                raise CheckError(f"Unrecognized Plex version: {published!r}")
+            result.append((match.group(1), release["url"]))
+        return result
     raise CheckError(f"Unknown source: {source}")
 
 
