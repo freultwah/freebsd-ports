@@ -1,9 +1,6 @@
 --- codex-rs/tui/src/terminal_capabilities.rs.orig
 +++ codex-rs/tui/src/terminal_capabilities.rs
-@@ -291,7 +291,20 @@
- #[cfg(target_os = "linux")]
- pub(crate) use primary::detect_primary_selection;
-+
+@@ -294,4 +294,15 @@
 -#[cfg(not(target_os = "linux"))]
 +#[cfg(target_os = "freebsd")]
 +pub(crate) fn detect_primary_selection() -> std::sync::Arc<std::sync::atomic::AtomicBool> {
