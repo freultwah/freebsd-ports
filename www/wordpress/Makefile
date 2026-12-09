@@ -1,7 +1,7 @@
 # Created by: Elvis Chiang <elvis@sslab.cs.ccu.edu.tw>
 
 PORTNAME=	wordpress
-DISTVERSION=	7.1.5
+DISTVERSION=	7.2
 PORTREVISION=	0
 PORTEPOCH=	1
 CATEGORIES=	www
