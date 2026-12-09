@@ -127,24 +127,6 @@
  ]
 
  [[package]]
-@@ -12666,7 +12669,7 @@
-  "once_cell",
-  "socket2 0.6.3",
-  "tracing",
-- "windows-sys 0.59.0",
-+ "windows-sys 0.61.2",
- ]
-
- [[package]]
-@@ -12679,7 +12682,7 @@
-  "libc",
-  "log",
-  "socket2 0.6.3",
-- "windows-sys 0.59.0",
-+ "windows-sys 0.61.2",
- ]
-
- [[package]]
 @@ -16984,7 +16987,8 @@
  [[package]]
  name = "v8"

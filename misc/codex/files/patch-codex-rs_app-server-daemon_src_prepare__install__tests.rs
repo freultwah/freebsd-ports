@@ -1,8 +1,8 @@
 --- codex-rs/app-server-daemon/src/prepare_install_tests.rs.orig
 +++ codex-rs/app-server-daemon/src/prepare_install_tests.rs
-@@ -473,3 +473,37 @@
-         PathBuf::from("missing-release")
-     );
+@@ -517,3 +517,37 @@
+     assert_eq!(current.canonicalize().unwrap(), repaired);
+     assert!(!current.with_file_name("auto-update-version").exists());
  }
 +
 +// Ports provide rg as a runtime dependency rather than copying it into Codex.

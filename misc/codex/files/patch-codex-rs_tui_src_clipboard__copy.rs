@@ -1,14 +1,5 @@
 --- codex-rs/tui/src/clipboard_copy.rs.orig	1970-01-01 00:00:00 UTC
 +++ codex-rs/tui/src/clipboard_copy.rs
-@@ -9,7 +9,7 @@
- //! suppress native copying. Both the host and attached client's clipboards may
- //! change. Outside tmux, Herdr, and SSH, use OSC 52 only if native copying fails.
- //!
--//! On Linux, X11 and some Wayland compositors require the process that wrote the
-+//! On Linux and FreeBSD, X11 and some Wayland compositors require the process that wrote the
- //! clipboard to keep its handle open. `ClipboardLease` wraps the `arboard::Clipboard`
- //! so the copy worker can retain it for the lifetime of the TUI. On other platforms the lease
- //! is always `None`.
 @@ -142,19 +142,19 @@ fn copy_to_clipboard(
  
  /// Keeps a platform clipboard owner alive when the backend requires one.
