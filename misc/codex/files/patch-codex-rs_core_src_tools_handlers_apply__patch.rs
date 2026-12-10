@@ -8,7 +8,7 @@
  use codex_async_utils::OrCancelExt;
  use codex_features::Feature;
  use codex_protocol::models::AdditionalPermissionProfile;
-@@ -75,5 +76,22 @@
+@@ -75,5 +76,23 @@
  impl ApplyPatchHandler {
      pub(crate) fn new(multi_environment: bool) -> Self {
          Self { multi_environment }
@@ -31,13 +31,14 @@
 +        sandbox
      }
  }
-@@ -611,7 +629,8 @@
++
+@@ -608,7 +626,8 @@
  ) -> Result<ApplyPatchRequest, FunctionCallError> {
      let fs = turn_environment.environment().get_filesystem();
      let sandbox = turn_environment.sandbox_context(/*additional_permissions*/ None);
--    match codex_apply_patch::verify_apply_patch_args(args, cwd, fs.as_ref(), Some(&sandbox)).await {
+-    let action = codex_apply_patch::verify_apply_patch_args(args, cwd, fs.as_ref(), Some(&sandbox))
 +    let verification_sandbox = apply_patch_file_system_sandbox(turn_environment, Some(&sandbox));
-+    match codex_apply_patch::verify_apply_patch_args(args, cwd, fs.as_ref(), verification_sandbox).await {
-         codex_apply_patch::MaybeApplyPatchVerified::Body(changes) => {
-             prepare_verified_patch(changes, turn_environment.clone(), step_context)
-         }
++    let action = codex_apply_patch::verify_apply_patch_args(args, cwd, fs.as_ref(), verification_sandbox)
+         .await
+         .map_err(patch_verification_error)?;
+     prepare_verified_patch(action, turn_environment.clone(), step_context)
