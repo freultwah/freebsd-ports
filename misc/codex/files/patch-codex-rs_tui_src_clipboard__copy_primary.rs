@@ -15,8 +15,8 @@
  pub(super) fn copy(
      text: &str,
      begin_delivery: impl FnOnce() -> Result<(), String>,
-@@ -23,7 +23,7 @@
-     ))))
+@@ -21,7 +21,7 @@
+     Ok(CopyOutcome::Copied(Some(ClipboardLease::native(clipboard))))
  }
  
 -#[cfg(not(target_os = "linux"))]
@@ -24,7 +24,7 @@
  pub(super) fn copy(
      _text: &str,
      _begin_delivery: impl FnOnce() -> Result<(), String>,
-@@ -31,7 +31,7 @@
+@@ -29,7 +29,7 @@
      Err("X11 primary selection unavailable".into())
  }
  
@@ -33,7 +33,7 @@
  pub(super) fn read(deadline: Instant) -> Result<String, String> {
      use arboard::GetExtLinux;
      crate::clipboard_paste::text::native_result(
-@@ -45,7 +45,7 @@
+@@ -43,7 +43,7 @@
      )
  }
  
