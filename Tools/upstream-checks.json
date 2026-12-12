@@ -4,6 +4,11 @@
     "project": "owntone/owntone-server",
     "pattern": "v?(\\d+(?:\\.\\d+)+)"
   },
+  "databases/php-redis": {
+    "source": "github",
+    "project": "phpredis/phpredis",
+    "pattern": "v?(\\d+(?:\\.\\d+)+)"
+  },
   "devel/php-libawl": {
     "source": "git",
     "url": "https://gitlab.com/davical-project/awl.git",

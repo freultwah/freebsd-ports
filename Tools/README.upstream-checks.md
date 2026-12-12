@@ -77,7 +77,10 @@ Git tag matching accepts numeric stable releases with an optional `v` prefix.
 Codex explicitly matches `rust-v` tags. BIND 9.20, Python 3.15, Dovecot 2.3, and
 the two Samba series are restricted in their source URL or pattern. Python uses
 actual stable release tags, because FTP directories can also contain only
-prerelease artifacts. Other release ports check the latest stable release,
+prerelease artifacts. PhpRedis checks stable releases from `phpredis/phpredis`; while the overlay is
+on 6.4.0RC3, it will report ahead of 6.3.0 and notify when a newer stable
+release is available. Further release candidates are excluded by this policy.
+Other release ports check the latest stable release,
 including a newer major version. Edit patterns to narrow that policy.
 
 This checks published upstream versions, not FreeBSD compatibility or whether

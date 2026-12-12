@@ -30,17 +30,21 @@ stage_port()
 
 stage_port dns/bind920 bind920.patch
 
-# Keep the Java framework synchronized with main, applying the overlay policy
-# before publishing either the framework or bind920.
+# Keep the PHP and Java frameworks synchronized with main, applying overlay
+# policies before publishing any framework or bind920 changes.
 mkdir -p "${tmp}/Mk/Uses"
-cp "${PORTS}/Mk/Uses/java.mk" "${tmp}/Mk/Uses/java.mk"
-patch -d "$tmp" -p0 -t -s -F 0 -V none \
-    < "${PATCHDIR}/java.mk.patch"
+for framework in java php; do
+	cp "${PORTS}/Mk/Uses/${framework}.mk" "${tmp}/Mk/Uses/${framework}.mk"
+	patch -d "$tmp" -p0 -t -s -F 0 -V none \
+	    < "${PATCHDIR}/${framework}.mk.patch"
+done
 
 rsync -a --delete --exclude '/work*' --exclude '/.git' \
     "${tmp}/dns/bind920/" "${OVERLAY}/dns/bind920/"
 mkdir -p "${OVERLAY}/Mk/Uses"
-cp "${tmp}/Mk/Uses/java.mk" "${OVERLAY}/Mk/Uses/java.mk"
+for framework in java php; do
+	cp "${tmp}/Mk/Uses/${framework}.mk" "${OVERLAY}/Mk/Uses/${framework}.mk"
+done
 
 # Unified-diff context contains significant whitespace.
 git -C "$OVERLAY" diff --check -- ':!**/files/patch-*' ':!Tools/patches/*'

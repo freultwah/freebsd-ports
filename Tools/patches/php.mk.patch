@@ -1,0 +1,11 @@
+--- Mk/Uses/php.mk
++++ Mk/Uses/php.mk
+@@ -393,7 +393,7 @@
+ _USE_PHP_VER83=	${_USE_PHP_ALL} bitset imagick opcache redis
+ _USE_PHP_VER84=	${_USE_PHP_ALL} bitset imagick opcache redis
+ _USE_PHP_VER85=	${_USE_PHP_ALL} bitset imagick redis
+-_USE_PHP_VER86=	${_USE_PHP_ALL}
++_USE_PHP_VER86=	${_USE_PHP_ALL} redis
+ 
+ bcmath_DEPENDS=	math/php${PHP_VER}-bcmath
+ bitset_DEPENDS=	math/pecl-bitset@${PHP_FLAVOR}
