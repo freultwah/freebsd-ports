@@ -1,4 +1,4 @@
---- conf/config.php.orig	2026-11-08 02:31:13 UTC
+--- conf/config.php.orig
 +++ conf/config.php
 @@ -68,14 +68,14 @@
  
@@ -18,14 +18,16 @@
  
  // For web->rtorrent link through unix domain socket
  // (scgi_local in rtorrent conf file), change variables
-@@ -84,18 +84,25 @@
+@@ -84,7 +84,7 @@
  // $scgi_port = 0;
  // $scgi_host = "unix:///tmp/rpc.socket";
  
 -$XMLRPCMountPoint = "/RPC2";		// DO NOT DELETE THIS LINE!!! DO NOT COMMENT THIS LINE!!!
 +$XMLRPCMountPoint = "/rutorrent/RPC2";		// DO NOT DELETE THIS LINE!!! DO NOT COMMENT THIS LINE!!!
  
- $throttleMaxSpeed = 327625 * 1024;	// DO NOT EDIT THIS LINE!!! DO NOT COMMENT THIS LINE!!!
+ // rpc2.php, the filtered XMLRPC endpoint for external clients, answers only in
+ // a web server location that sets RUTORRENT_XMLRPC_ENDPOINT (see rpc2.php).
+@@ -98,11 +98,18 @@
  // Can't be greater then 327625*1024 due to limitation in libtorrent ResourceManager::set_max_upload_unchoked function.
  
  $pathToExternals = [
