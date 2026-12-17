@@ -1,6 +1,6 @@
 PORTNAME=	phpldapadmin
 DISTVERSION=	2.3.13
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net www
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
 
@@ -58,6 +58,7 @@ MASTER_SITES+=	${DEPS_MASTER_SITES:S/$/:deps/}
 DISTFILES+=	${DEPS_DISTFILE}:deps
 EXTRACT_ONLY=	${DISTFILE_DEFAULT}
 EXTRA_PATCHES+=	${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Container_Container.php \
+		${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Session_FileSessionHandler.php \
 		${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Support_Str.php
 
 pre-fetch:
