@@ -1,5 +1,6 @@
 PORTNAME=	phpldapadmin
 DISTVERSION=	2.3.13
+PORTREVISION=	1
 CATEGORIES=	net www
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
 
@@ -56,6 +57,8 @@ SKIP_DEPS_DISTFILE=	yes
 MASTER_SITES+=	${DEPS_MASTER_SITES:S/$/:deps/}
 DISTFILES+=	${DEPS_DISTFILE}:deps
 EXTRACT_ONLY=	${DISTFILE_DEFAULT}
+EXTRA_PATCHES+=	${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Container_Container.php \
+		${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Support_Str.php
 
 pre-fetch:
 	@if [ -z "${DEPS_MASTER_SITES}" ] && \
@@ -118,11 +121,13 @@ post-install:
 # Maintainer-only preparation: downloads dependencies and compiles web assets.
 # Bootstrap the source checksums before patching, then record both archives
 # after preparation. Preserve the result in DISTDIR for ordinary builds.
+# Skip Composer's application scripts: vendor patches are applied later during
+# normal port patching, and Laravel discovers its packages at runtime.
 make-deps-distfile: build-depends
 	@cd ${.CURDIR} && ${MAKE} SKIP_DEPS_DISTFILE=yes makesum
 	@cd ${.CURDIR} && ${MAKE} SKIP_DEPS_DISTFILE=yes patch
 	@cd ${WRKSRC} && ${RM} -r node_modules vendor public/css/app.css public/fonts public/js/app.js public/js/manifest.js public/js/vendor.js public/mix-manifest.json public/webfonts
-	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} composer install --no-dev --no-interaction --no-progress --prefer-dist
+	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts
 	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} npm ci --no-audit --no-fund
 	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} npm run prod
 	@cd ${WRKSRC} && ${RM} -r node_modules
