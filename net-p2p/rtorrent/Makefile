@@ -1,5 +1,5 @@
 PORTNAME=	rtorrent
-DISTVERSION=	0.16.29
+DISTVERSION=	0.16.30
 CATEGORIES=	net-p2p
 MASTER_SITES=	https://github.com/rakshasa/rtorrent/releases/download/v${DISTVERSION}/
 
@@ -14,7 +14,7 @@ LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libtorrent.so:net-p2p/libtorrent
 TEST_DEPENDS=	cppunit>0:devel/cppunit
 
-USES=		compiler:c++17-lang ncurses pkgconfig
+USES=		compiler:c++20-lang ncurses pkgconfig
 USE_RC_SUBR=	rtorrent
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-debug \
