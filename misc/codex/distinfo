@@ -1,4 +1,4 @@
-TIMESTAMP = 1797376599
+TIMESTAMP = 1797582026
 SHA256 (rust/crates/Inflector-0.11.4.crate) = fe438c63458706e03479442743baae6c88256498e6431708f6dfc520a26515d3
 SIZE (rust/crates/Inflector-0.11.4.crate) = 17438
 SHA256 (rust/crates/addr2line-0.25.1.crate) = 1b5d307320b3181d6d7954e663bd7c774a838b8220fe0593c86d9fb09f498b4b
@@ -1145,8 +1145,6 @@ SHA256 (rust/crates/kstring-2.0.2.crate) = 558bf9508a558512042d3095138b1f7b8fe90
 SIZE (rust/crates/kstring-2.0.2.crate) = 23044
 SHA256 (rust/crates/lab-0.11.0.crate) = bf36173d4167ed999940f804952e6b08197cae5ad5d572eb4db150ce8ad5d58f
 SIZE (rust/crates/lab-0.11.0.crate) = 15140
-SHA256 (rust/crates/landlock-0.4.4.crate) = 49fefd6652c57d68aaa32544a4c0e642929725bdc1fd929367cdeb673ab81088
-SIZE (rust/crates/landlock-0.4.4.crate) = 47588
 SHA256 (rust/crates/lazy_static-1.5.0.crate) = bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe
 SIZE (rust/crates/lazy_static-1.5.0.crate) = 14025
 SHA256 (rust/crates/leb128fmt-0.1.0.crate) = 09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2
@@ -2679,8 +2677,8 @@ SHA256 (openai-oss-forks-tungstenite-rs-e19950ef7828cb311e6d51a6bedcebf0192e055c
 SIZE (openai-oss-forks-tungstenite-rs-e19950ef7828cb311e6d51a6bedcebf0192e055c_GH0.tar.gz) = 296181
 SHA256 (helix-editor-nucleo-4253de9faabb4e5c6d81d946a5e35a90f87347ee_GH0.tar.gz) = d1676ac33a82c5903ffede68ce73c9d924666aa8a102bb649a8fb926a7a61ce1
 SIZE (helix-editor-nucleo-4253de9faabb4e5c6d81d946a5e35a90f87347ee_GH0.tar.gz) = 86782
-SHA256 (modelcontextprotocol-rust-sdk-f68d901718a0df0d05ac8d205bc883d93f09aa3e_GH0.tar.gz) = 69d8082e56560f62532d3f20edb3f6fff4171acea5714ad25676dfd700ca195e
-SIZE (modelcontextprotocol-rust-sdk-f68d901718a0df0d05ac8d205bc883d93f09aa3e_GH0.tar.gz) = 913667
+SHA256 (modelcontextprotocol-rust-sdk-3a03a8418e431cea9329c0956e4f680c99e6047b_GH0.tar.gz) = 5c7c033497b471083c69f4647292ccf0597440c7132fe4b71c6d2bd27923f06c
+SIZE (modelcontextprotocol-rust-sdk-3a03a8418e431cea9329c0956e4f680c99e6047b_GH0.tar.gz) = 993629
 SHA256 (microsoft-mxc-c66201839d63cae2239db5e92f1f1d6076cf5181_GH0.tar.gz) = b5a155db715788777a117e6cd663e1a7c1d8dbb5115e48a6ba7cad298a9a8aab
 SIZE (microsoft-mxc-c66201839d63cae2239db5e92f1f1d6076cf5181_GH0.tar.gz) = 9273490
 SHA256 (transact-rs-sqlx-10462fa4414c6c7f1ed1d39bb31678e3b726878c_GH0.tar.gz) = 8c57bdefa13eceda5fbded2b55aac0c91e7d608956b820f81d2ec6b2da6014de
@@ -2691,5 +2689,5 @@ SHA256 (openai-oss-forks-tokio-tungstenite-7a920470d62138955446b64220c7609e46ad7
 SIZE (openai-oss-forks-tokio-tungstenite-7a920470d62138955446b64220c7609e46ad770e_GH0.tar.gz) = 33227
 SHA256 (hyperium-h3-e07e69412876f7e26f026bd75a48b2704d8c8283_GH0.tar.gz) = 3b9d8a9d10841fe27fb86c97a06bece1411fcb0acfadc0ca857b6365d4e5d29a
 SIZE (hyperium-h3-e07e69412876f7e26f026bd75a48b2704d8c8283_GH0.tar.gz) = 244832
-SHA256 (openai-codex-rust-v0.178.0_GH0.tar.gz) = 44a68c4466567396139c47c29b8e7f254f19eaf442e989246f3d06396720410a
-SIZE (openai-codex-rust-v0.178.0_GH0.tar.gz) = 25639347
+SHA256 (openai-codex-rust-v0.179.0_GH0.tar.gz) = 98ef2037f59f44e1f2063ec21db3db1ea317a92c73aba212ee05a7d3227f6f57
+SIZE (openai-codex-rust-v0.179.0_GH0.tar.gz) = 26021023

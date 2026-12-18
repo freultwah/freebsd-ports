@@ -1,14 +1,14 @@
 --- codex-rs/core/src/tools/runtimes/apply_patch.rs.orig
 +++ codex-rs/core/src/tools/runtimes/apply_patch.rs
-@@ -5,6 +5,7 @@
+@@ -4,6 +4,7 @@
+ //! selected turn environment filesystem for both local and remote turns, with
  //! sandboxing enforced by the explicit filesystem sandbox context.
- use crate::exec::is_likely_sandbox_denied;
  use crate::session::turn_context::TurnEnvironment;
 +use crate::tools::handlers::apply_patch::apply_patch_file_system_sandbox;
  use crate::tools::sandboxing::Approvable;
  use crate::tools::sandboxing::ApprovalAction;
  use crate::tools::sandboxing::ExecApprovalRequirement;
-@@ -193,6 +194,16 @@
+@@ -192,6 +193,16 @@
          }
          let fs = req.turn_environment.environment().get_filesystem();
          let sandbox = Self::file_system_sandbox_context_for_attempt(req, attempt);
@@ -25,7 +25,7 @@
          let mut stdout = Vec::new();
          let mut stderr = Vec::new();
          let result = codex_apply_patch::apply_patch_with_options(
-@@ -200,7 +211,8 @@
+@@ -199,7 +210,8 @@
              ApplyPatchOptions {
                  // Only reject links when an otherwise-required sandbox was bypassed.
                  // Executor-managed sandboxes can have SandboxType::None.
@@ -35,7 +35,7 @@
                      || !attempt.manager.should_sandbox(
                          attempt.permissions,
                          self.sandbox_preference(),
-@@ -211,7 +223,7 @@
+@@ -210,7 +222,7 @@
              &mut stdout,
              &mut stderr,
              fs.as_ref(),

@@ -1,6 +1,6 @@
 --- codex-rs/app-server-daemon/src/manual_update.rs.orig
 +++ codex-rs/app-server-daemon/src/manual_update.rs
-@@ -147,6 +147,10 @@
+@@ -147,5 +147,10 @@
  }
  
  pub(super) fn supported(daemon: &Daemon) -> Result<bool> {
@@ -8,10 +8,10 @@
 +    if cfg!(target_os = "freebsd") {
 +        return Ok(false);
 +    }
-     if daemon.is_stable_standalone_release()? {
-         return Ok(true);
-     }
-@@ -160,6 +164,10 @@
+     Ok(daemon.is_stable_standalone_release()? || is_managed_release(daemon)?)
+ }
++
+@@ -161,6 +165,10 @@
          && std::fs::canonicalize(bin).is_ok_and(|bin| bin.starts_with(&release)))
  }
  
