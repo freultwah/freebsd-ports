@@ -18,9 +18,10 @@ Guard calls to the platform-specific run module on unsupported hosts.
      crate::mxc_engine::run::log_policy_hash(request, logger);
      match &request.containment {
          ContainmentBackend::IsolationSession => spawn_isolation_session_pty(request, logger, size),
-@@ -156,6 +158,7 @@
-             "dry_run is not supported for inherited-stdio spawns",
-         ));
+@@ -169,6 +172,7 @@
+         return Err(MxcError::malformed_request(format!(
+             "dry_run is not supported for {mode} spawns"
+         )));
      }
 +    #[cfg(any(target_os = "windows", target_os = "linux", target_os = "macos"))]
      crate::mxc_engine::run::log_policy_hash(request, logger);
