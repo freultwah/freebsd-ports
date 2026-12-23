@@ -1,7 +1,7 @@
 --- codex-rs/features/src/lib.rs.orig
 +++ codex-rs/features/src/lib.rs
-@@ -1243,7 +1243,8 @@
-         id: Feature::DaemonAutoStart,
+@@ -1298,7 +1298,8 @@
+         audience: Audience::General,
          key: "daemon_auto_start",
          stage: Stage::Stable,
 -        default_enabled: true,

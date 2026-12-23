@@ -8,7 +8,7 @@
  use crate::tools::sandboxing::Approvable;
  use crate::tools::sandboxing::ApprovalAction;
  use crate::tools::sandboxing::ExecApprovalRequirement;
-@@ -192,6 +193,16 @@
+@@ -182,19 +183,29 @@
          }
          let fs = req.turn_environment.environment().get_filesystem();
          let sandbox = Self::file_system_sandbox_context_for_attempt(req, attempt);
@@ -25,17 +25,13 @@
          let mut stdout = Vec::new();
          let mut stderr = Vec::new();
          let result = codex_apply_patch::apply_patch_with_options(
-@@ -199,7 +210,8 @@
+             &req.action.patch,
              ApplyPatchOptions {
                  // Only reject links when an otherwise-required sandbox was bypassed.
-                 // Executor-managed sandboxes can have SandboxType::None.
--                follow_symlinks: attempt.sandbox_requested
-+                follow_symlinks: local_bsd_full_read
-+                    || attempt.sandbox_requested
-                     || !attempt.manager.should_sandbox(
-                         attempt.permissions,
-                         self.sandbox_preference(),
-@@ -210,7 +222,7 @@
+-                follow_symlinks: !attempt.is_escalated(),
++                follow_symlinks: local_bsd_full_read || !attempt.is_escalated(),
+             },
+             &req.action.cwd,
              &mut stdout,
              &mut stderr,
              fs.as_ref(),
