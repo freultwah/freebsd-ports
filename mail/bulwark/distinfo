@@ -1,5 +1,5 @@
-TIMESTAMP = 1798127611
-SHA256 (bulwark-lite-1.25.1.zip) = e94d1d7a43c815daff7cd9c6b7541c20f872ef7888066d238d7b7b61e056a5ce
-SIZE (bulwark-lite-1.25.1.zip) = 42013920
-SHA256 (bulwarkmail-webmail-1.25.1_GH0.tar.gz) = 9a60fe765de954e810b061084fb34b852df243216a3e170bd73917e080d6c4e8
-SIZE (bulwarkmail-webmail-1.25.1_GH0.tar.gz) = 24469133
+TIMESTAMP = 1798289410
+SHA256 (bulwark-lite-1.25.2.zip) = 129db418ce7e5457baa437d18195ca2cca6c57563c5d7b061aa91de8cc10a9a2
+SIZE (bulwark-lite-1.25.2.zip) = 42011547
+SHA256 (bulwarkmail-webmail-1.25.2_GH0.tar.gz) = 4c8c102024c1491158b9a187481b35c82cf9acd4b37fce19b9230f4e686d5e42
+SIZE (bulwarkmail-webmail-1.25.2_GH0.tar.gz) = 24475537
