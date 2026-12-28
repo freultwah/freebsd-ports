@@ -1,7 +1,7 @@
 diff --git Cargo.lock Cargo.lock
 --- Cargo.lock
 +++ Cargo.lock
-@@ -4615,6 +4615,7 @@ dependencies = [
+@@ -4620,6 +4620,7 @@ dependencies = [
   "rkyv",
   "rust-stemmers",
   "serde",
@@ -9,6 +9,20 @@ diff --git Cargo.lock Cargo.lock
   "xxhash-rust",
  ]
  
+@@ -7207,3 +7208,13 @@
++[[package]]
++name = "snowball_stemmers_rs"
++version = "1.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ba89fc66bf477e9bc2b98fa1a8ccac73fed054bc8de6cc7b3dbfab5f56e8b3ad"
++dependencies = [
++ "serde",
++ "serde_derive",
++]
++
+ [[package]]
+ name = "socket2"
+ version = "0.5.10"
 diff --git crates/nlp/Cargo.toml crates/nlp/Cargo.toml
 --- crates/nlp/Cargo.toml
 +++ crates/nlp/Cargo.toml

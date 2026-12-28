@@ -1,4 +1,4 @@
-TIMESTAMP = 1798469758
+TIMESTAMP = 1798471142
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/adler32-1.2.0.crate) = aae1277d39aeec15cb388266ecc24b11c80469deae6067e17a1a7aa9e5c1f234
@@ -1213,6 +1213,8 @@ SHA256 (rust/crates/smallvec-1.16.7.crate) = a45c9b37f353e2af7d6d19bee9af91fb0c4
 SIZE (rust/crates/smallvec-1.16.7.crate) = 37001
 SHA256 (rust/crates/smallvec-2.0.0.crate) = 67e30a71d94fb456138fe66a47afec4a944113e0ae911e6f58237c089ed39915
 SIZE (rust/crates/smallvec-2.0.0.crate) = 62634
+SHA256 (rust/crates/snowball_stemmers_rs-1.1.0.crate) = ba89fc66bf477e9bc2b98fa1a8ccac73fed054bc8de6cc7b3dbfab5f56e8b3ad
+SIZE (rust/crates/snowball_stemmers_rs-1.1.0.crate) = 217277
 SHA256 (rust/crates/socket2-0.5.10.crate) = e22376abed350d73dd1cd119b57ffccad95b4e585a7cda43e286245ce23c0678
 SIZE (rust/crates/socket2-0.5.10.crate) = 58169
 SHA256 (rust/crates/socket2-0.6.7.crate) = 6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b

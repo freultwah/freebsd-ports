@@ -605,6 +605,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		slab-0.4.12 \
 		smallvec-1.16.7 \
 		smallvec-2.0.0 \
+		snowball_stemmers_rs-1.1.0 \
 		socket2-0.5.10 \
 		socket2-0.6.7 \
 		sonic-number-0.1.3 \
