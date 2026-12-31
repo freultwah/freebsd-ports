@@ -1,6 +1,6 @@
 PORTNAME=	phpldapadmin
 DISTVERSION=	2.3.13
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	net www
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
 
@@ -16,8 +16,9 @@ CPE_VENDOR=	phpldapadmin_project
 USE_GITHUB=	yes
 GH_ACCOUNT=	leenooks
 GH_PROJECT=	phpLDAPadmin
-USE_PHP=	ctype dom fileinfo filter hash iconv ldap mbstring openssl \
-		pcre session tokenizer xml
+# Production Composer requirements beyond the PHP base and Composer itself.
+UPDATE_PHP_EXTS=	dom fileinfo iconv ldap session tokenizer
+USE_PHP=	ctype filter hash mbstring openssl pcre xml
 IGNORE_WITH_PHP=	82 83
 RUN_DEPENDS+=	php${PHP_VER}>=8.4.1:lang/php${PHP_VER}
 
@@ -27,23 +28,26 @@ NO_BUILD=	yes
 SUB_FILES=	pkg-message
 SUB_LIST=	PKGNAME=${PKGNAME} WWWOWN=${WWWOWN} WWWGRP=${WWWGRP}
 
-OPTIONS_DEFINE=	MCRYPT
-MCRYPT_DESC=	Use pecl-mcrypt to accelerate phpseclib cryptography
-MCRYPT_USE=	PHP=mcrypt
-
 # Optional mirror directory, including a trailing slash. Without a mirror,
 # prepare this archive locally with make make-deps-distfile and retain it in
 # DISTDIR (also shared with Poudriere). Normal builds do not run Composer/npm.
 DEPS_MASTER_SITES?=
 DEPS_DISTFILE=	${PORTNAME}-${DISTVERSION}-deps.tgz
 
-.if make(make-deps-distfile)
+.if make(make-deps-distfile) || make(check-update-deps)
+USE_PHP+=	${UPDATE_PHP_EXTS:S/$/:build/}
 USES+=		nodejs:lts,build
 BUILD_DEPENDS+=	npm${NODEJS_SUFFIX}>0:www/npm${NODEJS_SUFFIX} \
 		${LOCALBASE}/bin/composer:devel/php-composer@${PHP_FLAVOR}
+.else
+USE_PHP+=	${UPDATE_PHP_EXTS}
 .endif
 
 .include <bsd.port.pre.mk>
+
+VENDOR_PATCHES=	${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Container_Container.php \
+		${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Session_FileSessionHandler.php \
+		${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Support_Str.php
 
 # Bootstrap a version update before the generated archive exists. Export the
 # flag because the framework's makesum target invokes fetch in a sub-make.
@@ -57,9 +61,7 @@ SKIP_DEPS_DISTFILE=	yes
 MASTER_SITES+=	${DEPS_MASTER_SITES:S/$/:deps/}
 DISTFILES+=	${DEPS_DISTFILE}:deps
 EXTRACT_ONLY=	${DISTFILE_DEFAULT}
-EXTRA_PATCHES+=	${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Container_Container.php \
-		${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Session_FileSessionHandler.php \
-		${FILESDIR}/extra-patch-vendor_laravel_framework_src_Illuminate_Support_Str.php
+EXTRA_PATCHES+=	${VENDOR_PATCHES}
 
 pre-fetch:
 	@if [ -z "${DEPS_MASTER_SITES}" ] && \
@@ -119,22 +121,31 @@ post-install:
 			esac; \
 		done >> ${TMPPLIST}
 
-# Maintainer-only preparation: downloads dependencies and compiles web assets.
-# Bootstrap the source checksums before patching, then record both archives
-# after preparation. Preserve the result in DISTDIR for ordinary builds.
-# Skip Composer's application scripts: vendor patches are applied later during
-# normal port patching, and Laravel discovers its packages at runtime.
+# No dependency targets here. This check must work on an unprepared host.
+.PHONY: check-update-deps make-deps-distfile _prepare-deps
+check-update-deps:
+	@${SH} ${FILESDIR}/check-update-deps.sh ${PHP_VER} ${NODEJS_VERSION} \
+		${_DISTDIR}/${DISTFILE_DEFAULT} ${WRKSRC:T} ${UPDATE_PHP_EXTS}
+
+# Keep source-only checksums and patch cookies separate from normal builds.
 make-deps-distfile: build-depends
-	@cd ${.CURDIR} && ${MAKE} SKIP_DEPS_DISTFILE=yes makesum
-	@cd ${.CURDIR} && ${MAKE} SKIP_DEPS_DISTFILE=yes patch
-	@cd ${WRKSRC} && ${RM} -r node_modules vendor public/css/app.css public/fonts public/js/app.js public/js/manifest.js public/js/vendor.js public/mix-manifest.json public/webfonts
+	@${MKDIR} ${WRKDIR}
+	@set -e; work=$$(mktemp -d "${WRKDIR}/update.XXXXXXXX"); \
+		trap 'rm -rf "$$work"' EXIT; \
+		${MAKE} WRKDIR="$$work/build" DISTINFO_FILE="$$work/source.distinfo" \
+			SKIP_DEPS_DISTFILE=yes makesum; \
+		${MAKE} check-update-deps; \
+		${MAKE} WRKDIR="$$work/build" DISTINFO_FILE="$$work/source.distinfo" \
+			SKIP_DEPS_DISTFILE=yes _prepare-deps; \
+		${SH} ${FILESDIR}/publish-deps.sh "$$work/build/${WRKSRC:T}" \
+			${_DISTDIR} ${DISTFILE_DEFAULT} ${DEPS_DISTFILE} \
+			${DISTINFO_FILE} ${MAKE_CMD} ${VENDOR_PATCHES}
+
+# Skip application scripts until the vendor patches are applied during
+# ordinary port patching. Laravel discovers its packages at runtime.
+_prepare-deps: patch
 	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts
 	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} npm ci --no-audit --no-fund
 	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} npm run prod
-	@cd ${WRKSRC} && ${RM} -r node_modules
-	@${MKDIR} ${DISTDIR}/${DIST_SUBDIR}
-	@cd ${WRKSRC} && ${TAR} -czf ${DISTDIR}/${DIST_SUBDIR}/${DEPS_DISTFILE} vendor public
-	@cd ${.CURDIR} && ${MAKE} makesum
-	@${ECHO_MSG} "Created ${DISTDIR}/${DIST_SUBDIR}/${DEPS_DISTFILE} and refreshed distinfo."
 
 .include <bsd.port.post.mk>
