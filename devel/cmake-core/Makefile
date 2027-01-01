@@ -74,8 +74,8 @@ OPTIONS_DEFINE=		DOCS
 OPTIONS_SUB=		yes
 
 post-patch:
-.if defined(CCACHE_BIN)
-	@${REINPLACE_CMD} -e 's|_compiler="ccache|_compiler="${CCACHE_BIN}|g' \
+.if defined(WITH_CCACHE_BUILD)
+	@${REINPLACE_CMD} -e 's|_compiler="ccache|_compiler="${CCACHE_BIN:Uccache}|g' \
 		${WRKSRC}/bootstrap
 .endif
 	@${REINPLACE_CMD} -e \
