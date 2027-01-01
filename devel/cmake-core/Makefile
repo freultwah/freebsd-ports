@@ -45,7 +45,7 @@ CONFIGURE_ARGS=	--prefix=${PREFIX} \
 		--no-system-curl \
 		--no-system-nghttp2 \
 		--verbose \
-		${CONFIGURE_ARGS_CACHE} \
+		${CCACHE_ENABLED:S/no//:S/yes/--enable-ccache/} \
 		-- \
 		-DCMake_TEST_NO_NETWORK:BOOL=ON \
 		-DCMake_TEST_Qt5:BOOL=OFF \
@@ -53,9 +53,6 @@ CONFIGURE_ARGS=	--prefix=${PREFIX} \
 		-DLibArchive_LIBRARY:STRING="/usr/lib/libarchive.so" \
 		${CMAKE_ARGS_COMMON}
 
-.if defined(WITH_CCACHE_BUILD)
-CONFIGURE_ARGS_CACHE=	--enable-ccache
-.endif
 CONFIGURE_ENV=	MAKE=${MAKE}
 
 # Quick fix to enable build with non-base SSL (CFLAGS/LDFLAGS only) (PR: 274512)
@@ -74,10 +71,7 @@ OPTIONS_DEFINE=		DOCS
 OPTIONS_SUB=		yes
 
 post-patch:
-.if defined(WITH_CCACHE_BUILD)
-	@${REINPLACE_CMD} -e 's|_compiler="ccache|_compiler="${CCACHE_BIN:Uccache}|g' \
-		${WRKSRC}/bootstrap
-.endif
+	@${REINPLACE_CMD} -e 's|_compiler="ccache|_compiler="${CCACHE_BIN:Uccache}|g' ${WRKSRC}/bootstrap
 	@${REINPLACE_CMD} -e \
 		'/set(_$${_PYTHON_PREFIX}_VERSIONS 3/s/VERSIONS 3/VERSIONS ${PYTHON_VER} 3/' \
 		${WRKSRC}/Modules/FindPython/Support.cmake
