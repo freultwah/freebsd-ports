@@ -1,7 +1,0 @@
-%%DOCSDIR%%/%%SOURCE_DISTFILE%%
-%%DOCSDIR%%/LITE-README.md
-%%DOCSDIR%%/NOTICE
-%%EXAMPLESDIR%%/Caddyfile
-%%EXAMPLESDIR%%/nginx.conf
-@sample %%WWWDIR%%/config.json.sample
-@sample %%WWWDIR%%/policy.json.sample
